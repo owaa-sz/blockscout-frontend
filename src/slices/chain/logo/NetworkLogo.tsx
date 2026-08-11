@@ -26,27 +26,31 @@ const LogoFallback = () => {
 
 type Props = {
   className?: string;
+  isFullWidth?: boolean;
 };
 
-const NetworkLogo = ({ className }: Props) => {
+const NetworkLogo = ({ className, isFullWidth = false }: Props) => {
 
   const logoSrc = useColorModeValue(config.chain.logo.default, config.chain.logo.dark || config.chain.logo.default);
 
   return (
     <chakra.a
       className={ className }
+      display={ isFullWidth ? 'block' : undefined }
       href={ route({ pathname: '/' }) }
       aria-label="Link to main page"
+      w={ isFullWidth ? '100%' : undefined }
     >
       <Image
-        h="24px"
-        skeletonWidth="120px"
+        h={ isFullWidth ? 'auto' : '24px' }
+        skeletonWidth={ isFullWidth ? '100%' : '120px' }
         src={ logoSrc }
         alt={ `${ config.chain.name } network logo` }
         fallback={ <LogoFallback/> }
         filter={{ _dark: !config.chain.logo.dark ? INVERT_FILTER : undefined }}
         objectFit="contain"
         objectPosition="left"
+        w={ isFullWidth ? '100%' : undefined }
       />
     </chakra.a>
   );
